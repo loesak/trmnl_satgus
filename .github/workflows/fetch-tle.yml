@@ -28,8 +28,9 @@ jobs:
 
     - name: Install Poetry
       run: |
-        python -m pip install --user pipx
-        pipx install poetry
+        python -m venv "$RUNNER_TEMP/poetry"
+        "$RUNNER_TEMP/poetry/bin/pip" install poetry==2.5.2
+        echo "$RUNNER_TEMP/poetry/bin" >> "$GITHUB_PATH"
 
     - name: Install dependencies
       run: poetry install
